@@ -1,0 +1,131 @@
+experiment:
+  seed: 2025
+  device: "cuda:0"
+
+data:
+  root: "./data/DroneVehicle"
+  img_size: 640
+  max_objects: null
+  allowed_classes: [0, 1, 2, 3, 4]
+  class_names:
+    0: "Car"
+    1: "Freight Car"
+    2: "Truck"
+    3: "Bus"
+    4: "Van"
+  manifests:
+    train: manifests/train.json
+    val: manifests/val.json
+    test: manifests/test.json
+
+victim:
+  type: "como"
+  root: "./external/como"
+  weights_path: "./weights/como.pt"
+  visible_layers: [4, 6, 9]
+  infrared_layers: [14, 16, 19]
+  fused_layers: [29, 32, 35]
+  pyramid_strides: [8.0, 16.0, 32.0]
+
+adapter:
+  hidden_dim: 16
+  learning_rate: 0.01
+  epochs: 20
+  batch_size: 16
+  max_pixels_per_batch: 5000
+  weights_path: "./weights/adapter.pth"
+  save_path: "./weights/adapter.pth"
+
+patch:
+  size: 300
+  scale_ratio: 0.5
+  placement_y_ratio: 0.2
+  fixed_alpha: true
+  init_alpha: 1.0
+  style_path: "./assets/styles/style_1.png"
+
+eot:
+  enabled: true
+  rotation_deg: 15.0
+  shear_range: 0.0
+  rotation_p: 0.8
+  scale_range: [0.8, 1.2]
+  translate: [0.1, 0.1]
+  affine_p: 0.8
+  blur_kernel: 5
+  blur_sigma: [0.1, 2.0]
+  blur_p: 0.5
+  brightness_p: 0.5
+  brightness_roughness: [0.1, 0.5]
+
+osdm:
+  alpha: 1.5
+  kappa: 2.5
+  roi_output_size: 3
+  hidden_dim: 128
+  use_input_norm: true
+  blur_kernel: 15
+  blur_sigma: 5.0
+  lama_source: "./external/lama"
+  lama_config: "./weights/big-lama/config.yaml"
+  lama_weights: "./weights/big-lama/models/best.ckpt"
+  background_input: "patched"
+  use_inpaint_cache: false
+  readonly_train_cache_dir: null
+  local_cache_dir: "./runs/inpaint_cache"
+  save_cache_on_miss: false
+
+loss:
+  gram_norm: "chw"
+  lambda_sty: 100.0
+  lambda_cnt: 5.0
+  lambda_col: 1.0
+  lambda_tv: 100.0
+  lambda_ssim: 1.0
+  lambda_lpips: 1.0
+  lambda_det: 5.0
+  lambda_dis: 1.0
+  lambda_flat: 1.0
+  lambda_reg: 0.05
+  omega_s: 1.0
+  omega_o: 1.0
+  rho_s: 1.0
+  rho_o: 1.0
+  T_att: 2.0
+  T_cost: 20.0
+  lambda_h: 0.05
+  target_class_mode: "gt"
+  anchor_reduce: "mean"
+  anchor_iou_thres: 0.0
+  anchor_topk: 0
+  scm_anchor_iou_thres: 0.3
+  scm_anchor_topk: 10
+
+ablation:
+  use_ir_adapter: true
+  use_camouflage: true
+  use_osdm: true
+  use_haradv: true
+
+attack:
+  epochs: 50
+  batch_size: 4
+  num_workers: 2
+  patch_lr: 0.01
+  offset_lr: 0.0002
+  init_patch: null
+  gradient_clip_norm: 1.0
+  host_chunk: 8
+  log_interval: 50
+  save_dir: "./runs/paper_full"
+
+eval:
+  split: "test"
+  batch_size: 4
+  num_workers: 2
+  nms_conf_thres: 0.01
+  nms_iou_thres: 0.45
+  asr_conf_thresholds: [0.25, 0.50, 0.80]
+  asr_iou_thres: 0.50
+  compute_stealth: true
+  save_vis_count: 8
