@@ -2,7 +2,7 @@
 
 <h1>🍁 Stealthy in Semantics, Antagonistic in Space:<br>Attacking Visible-Infrared Object Detectors<br>via Object-Level Misalignment</h1>
 
-🎉 **Accepted at AAAI 2027** 🎉
+🎉 **Accepted at AAAI 2027 (Oral)** 🎉
 
 [📄 **Paper**](https://arxiv.org/abs/2609.18133) | [📑 **PDF**](https://arxiv.org/pdf/2609.18133) | [💻 **Code**](train_camoshift.py) | [📝 **Citation**](#-citation)
 
@@ -17,6 +17,7 @@
 
 ## 📰 News
 
+- **Dec 2026** · 🏆 CamoShift has been selected for an **Oral Presentation at AAAI 2027**!
 - **Dec 2026** · 🚀 Our code is now available!
 - **Dec 2026** · 🎉 CamoShift has been accepted at **AAAI 2027**!
 
